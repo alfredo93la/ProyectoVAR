@@ -15,8 +15,6 @@ public class JugadorEscritorio : MonoBehaviour
 
     void Awake() => cc = GetComponent<CharacterController>();
 
-    void Start() => BloquearCursor(true);
-
     void BloquearCursor(bool bloquear)
     {
         Cursor.lockState = bloquear ? CursorLockMode.Locked : CursorLockMode.None;
@@ -25,7 +23,7 @@ public class JugadorEscritorio : MonoBehaviour
 
     void Update()
     {
-        if (GameManager.Instancia.Estado == EstadoSimulacion.Fin) return;
+        if (!GameManager.Instancia.Comenzada || GameManager.Instancia.Estado == EstadoSimulacion.Fin) return;
         
         var kb = Keyboard.current;
         var mouse = Mouse.current;

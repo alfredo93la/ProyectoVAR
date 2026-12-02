@@ -30,7 +30,14 @@ public class GameManager : MonoBehaviour
 
     void Awake() => Instancia = this;
 
-    void Start() => Invoke(nameof(IniciarIncendio), segundosAntesDelIncendio);
+        public bool Comenzada { get; private set; }
+
+    public void ComenzarSimulacion()
+    {
+        if (Comenzada) return;
+        Comenzada = true;
+        Invoke(nameof(IniciarIncendio), segundosAntesDelIncendio);
+    }
 
     void Update()
     {

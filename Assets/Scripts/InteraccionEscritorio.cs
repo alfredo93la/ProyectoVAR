@@ -13,7 +13,7 @@ public class InteraccionEscritorio : MonoBehaviour
 
     void Update()
     {
-        if (GameManager.Instancia.Estado == EstadoSimulacion.Fin) return;
+        if (!GameManager.Instancia.Comenzada || GameManager.Instancia.Estado == EstadoSimulacion.Fin) return;
         
         var kb = Keyboard.current;
         var mouse = Mouse.current;
@@ -57,7 +57,7 @@ public class InteraccionEscritorio : MonoBehaviour
 
     void OnGUI()
     {
-        if (GameManager.Instancia.Estado == EstadoSimulacion.Fin) return;
+        if (!GameManager.Instancia.Comenzada || GameManager.Instancia.Estado == EstadoSimulacion.Fin) return;
         
         estilo ??= new GUIStyle(GUI.skin.label)
         {
