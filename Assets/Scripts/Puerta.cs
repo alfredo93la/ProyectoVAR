@@ -4,6 +4,8 @@ public class Puerta : MonoBehaviour, IInteractuable
 {
     [SerializeField] float anguloAbierta = 90f;
     [SerializeField] float velocidad = 3f;
+    [SerializeField] AudioSource sonidoPuerta;
+    [SerializeField] bool empiezaAbierta;
 
     public bool EstaAbierta { get; private set; }
     public string TextoAyuda => EstaAbierta ? "E / Clic - Cerrar puerta" : "E / Clic - Abrir puerta";
@@ -14,9 +16,18 @@ public class Puerta : MonoBehaviour, IInteractuable
     {
         rotCerrada = transform.localRotation;
         rotAbierta = rotCerrada * Quaternion.Euler(0f, anguloAbierta, 0f);
+        if (empiezaAbierta)
+        {
+            EstaAbierta = true;
+            transform.localRotation = rotAbierta;
+        }
     }
 
-    public void Interactuar() => EstaAbierta = !EstaAbierta;
+    public void Interactuar()
+    {
+        EstaAbierta = !EstaAbierta;
+        if (sonidoPuerta) sonidoPuerta.Play();
+    }
 
     void Update()
     {

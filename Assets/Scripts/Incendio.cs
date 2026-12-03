@@ -17,13 +17,21 @@ public class Incendio : MonoBehaviour
     [SerializeField, Range(0f, 1f)] float limiteControlable = 0.4f;
     [SerializeField] float intensidadLuz = 4f;
 
+    [Header("Daño al jugador")]
+    [SerializeField] float danioPorSegundo = 25f;
+    [SerializeField] float radioDanioMin = 1.0f;
+    [SerializeField] float radioDanioMax = 2.3f;
+
     public bool Activo { get; private set; }
     public bool Apagado { get; private set; }
-    public float Intensidad { get; private set; }   // 0 = nada, 1 = máximo
+    public float Intensidad { get; private set; }
     public bool EsControlable => Activo && Intensidad <= limiteControlable;
+
+    SaludJugador jugador;
 
     void Start()
     {
+        jugador = FindFirstObjectByType<SaludJugador>();
         foreach (var ps in GetComponentsInChildren<ParticleSystem>())
         {
             var main = ps.main;
@@ -38,6 +46,7 @@ public class Incendio : MonoBehaviour
         if (!Activo) return;
         Intensidad = Mathf.Min(1f, Intensidad + Time.deltaTime / segundosHastaMaximo);
         AplicarIntensidad();
+        DaniarJugador();
     }
 
     void AplicarIntensidad()
@@ -50,12 +59,23 @@ public class Incendio : MonoBehaviour
         if (sonidoFuego) sonidoFuego.volume = 0.3f + 0.7f * Intensidad;
     }
 
+    void DaniarJugador()
+    {
+        if (!jugador) return;
+        Vector3 a = jugador.transform.position;
+        Vector3 b = transform.position;
+        a.y = b.y = 0f;
+        float radio = Mathf.Lerp(radioDanioMin, radioDanioMax, Intensidad);
+        if (Vector3.Distance(a, b) < radio)
+            jugador.RecibirDanio(danioPorSegundo, "¡Estás demasiado cerca del fuego!");
+    }
+
     public void Iniciar()
     {
         if (Activo || Apagado) return;
         Activo = true;
         Intensidad = 0.05f;
-        chispas.Play();
+        if (chispas) chispas.Play();
         fuego.Play();
         humo.Play();
         if (sonidoChispas) sonidoChispas.Play();
@@ -63,7 +83,6 @@ public class Incendio : MonoBehaviour
         if (luzFuego) luzFuego.enabled = true;
     }
 
-    // La usará el extintor en el paso 4
     public void Extinguir(float cantidad)
     {
         if (!Activo) return;

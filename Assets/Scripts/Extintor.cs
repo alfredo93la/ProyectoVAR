@@ -102,12 +102,10 @@ public class Extintor : MonoBehaviour
         direccionAnterior = dir;
         bool barriendo = barrido > velocidadBarrido;
 
-        Incendio incendio = GM.Incendio;
-        if (!incendio.Activo) return;
-
         if (!Physics.Raycast(boquilla.position, dir, out RaycastHit hit, alcance,
-                             Physics.DefaultRaycastLayers, QueryTriggerInteraction.Collide)) return;
-        if (hit.collider.GetComponentInParent<Incendio>() != incendio) return;
+                     Physics.DefaultRaycastLayers, QueryTriggerInteraction.Collide)) return;
+        Incendio incendio = hit.collider.GetComponentInParent<Incendio>();
+        if (!incendio || !incendio.Activo) return;
 
         float efectividad = 1f;
         if (!incendio.EsControlable)
@@ -134,7 +132,7 @@ public class Extintor : MonoBehaviour
         }
 
         incendio.Extinguir(potencia * efectividad * Time.deltaTime);
-        if (incendio.Apagado) GM.RegistrarAcierto("Apagó el incendio");
+                if (incendio.Apagado && incendio == GM.Incendio) GM.RegistrarAcierto("Apagó el incendio");
     }
 
     void ApuntarConCamara()

@@ -72,13 +72,13 @@ public class PantallaInicio : MonoBehaviour
 
         GUILayout.Label("OBJETIVO", encabezado);
         GUILayout.Label("1. RECONOCER: identifica el fuego, el humo y las señales de emergencia.", texto);
-        GUILayout.Label("2. ALERTAR: activa la alarma (botón rojo) lo antes posible.", texto);
+        GUILayout.Label("2. ALERTAR: activa la alarma (botón rojo) y llama al 911 desde el teléfono.", texto);
         GUILayout.Label("3. DECIDIR: usa el extintor solo si el fuego es pequeño; si no, evacúa.", texto);
         GUILayout.Label("4. EVACUAR: sigue la ruta verde hasta el punto de reunión.", texto);
         GUILayout.Space(10);
 
         GUILayout.Label("CONTROLES", encabezado);
-        GUILayout.Label("WASD: caminar  ·  Shift: correr  ·  Mouse: mirar  ·  E / Clic: interactuar", texto);
+        GUILayout.Label("WASD: caminar  ·  Shift: correr  ·  Mouse: mirar  ·  E / Clic: interactuar  ·  C: agacharse", texto);
         GUILayout.Label("Extintor: clic derecho (1ª vez quita el seguro, mantener para disparar)  ·  Q: soltar", texto);
         GUILayout.Label("Esc: liberar el mouse", texto);
 
