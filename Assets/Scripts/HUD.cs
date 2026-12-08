@@ -2,7 +2,6 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-// Muestra vida, tiempo restante y avisos durante la simulación
 public class HUD : MonoBehaviour
 {
     [SerializeField] GameObject panel;
@@ -20,7 +19,6 @@ public class HUD : MonoBehaviour
         panel.SetActive(mostrar);
         if (!mostrar) return;
 
-        // Vida
         float v = salud.Vida / salud.VidaMaxima;
         barraVida.localScale = new Vector3(v, 1f, 1f);
         imagenVida.color = v > 0.5f
@@ -28,7 +26,6 @@ public class HUD : MonoBehaviour
             : Color.Lerp(Color.red, Color.yellow, v * 2f);
         textoVida.text = $"VIDA  {Mathf.CeilToInt(salud.Vida)}";
 
-        // Tiempo (solo cuando ya empezó el incendio)
         if (gm.Estado == EstadoSimulacion.Incendio)
         {
             int r = Mathf.CeilToInt(Mathf.Max(0f, gm.TiempoRestante));
@@ -37,7 +34,6 @@ public class HUD : MonoBehaviour
         }
         else textoTiempo.text = "";
 
-        // Avisos
-                textoAviso.text = salud.Aviso != "" ? salud.Aviso : gm.Mensaje;
+        textoAviso.text = salud.Aviso != "" ? salud.Aviso : gm.Mensaje;
     }
 }

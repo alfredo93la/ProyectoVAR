@@ -1,6 +1,5 @@
 using UnityEngine;
 
-// Vida del jugador. El fuego (y luego el humo) le hacen daño.
 public class SaludJugador : MonoBehaviour
 {
     [SerializeField] float vidaMaxima = 100f;
@@ -14,7 +13,6 @@ public class SaludJugador : MonoBehaviour
 
     void Awake() => Vida = vidaMaxima;
 
-    // porSegundo: cuánto daño hace en 1 segundo de exposición
     public void RecibirDanio(float porSegundo, string aviso)
     {
         danioAcumulado += porSegundo * Time.deltaTime;

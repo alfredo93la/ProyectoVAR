@@ -1,6 +1,5 @@
 using UnityEngine;
 
-// Capa de humo que baja desde el techo. Dentro de ella: niebla y daño.
 public class CapaHumo : MonoBehaviour
 {
     [SerializeField] Transform volumenHumo;      // cubo oscuro semitransparente
@@ -49,8 +48,7 @@ public class CapaHumo : MonoBehaviour
         var gm = GameManager.Instancia;
         if (gm.Estado != EstadoSimulacion.Incendio) { Niebla(false); return; }
 
-        // El humo baja mientras el fuego principal siga activo
-                bool puertaCerrada = puertaFuego && !puertaFuego.EstaAbierta;
+        bool puertaCerrada = puertaFuego && !puertaFuego.EstaAbierta;
         if (puertaCerrada)
         {
             if (!gm.Aciertos.Contains("Cerró la puerta del cuarto del incendio"))
@@ -66,7 +64,6 @@ public class CapaHumo : MonoBehaviour
         }
         ActualizarVolumen();
 
-        // ¿La cabeza del jugador está dentro del edificio y dentro del humo?
         Vector3 c = camaraJugador.position;
         Vector3 p = volumenHumo.position, s = volumenHumo.localScale;
         bool dentroEdificio = Mathf.Abs(c.x - p.x) < s.x / 2f && Mathf.Abs(c.z - p.z) < s.z / 2f;

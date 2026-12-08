@@ -1,7 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-// Pantalla de bienvenida: muestra objetivo y controles antes de empezar
 public class PantallaInicio : MonoBehaviour
 {
     [SerializeField] string creditos = "Realidad Virtual y Aumentada · ESCOM";
@@ -53,7 +52,6 @@ public class PantallaInicio : MonoBehaviour
         if (!visible) return;
         if (titulo == null) CrearEstilos();
 
-        // Fondo oscuro
         GUI.color = new Color(0f, 0f, 0f, 0.9f);
         GUI.DrawTexture(new Rect(0, 0, Screen.width, Screen.height), Texture2D.whiteTexture);
         GUI.color = Color.white;

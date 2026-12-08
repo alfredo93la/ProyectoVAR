@@ -1,6 +1,5 @@
 using UnityEngine;
 
-// Teléfono para llamar al 911 durante el incendio
 public class Telefono : MonoBehaviour, IInteractuable
 {
     [SerializeField] AudioSource sonidoLlamada;

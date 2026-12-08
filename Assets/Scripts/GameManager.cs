@@ -96,7 +96,6 @@ public class GameManager : MonoBehaviour
         return true;
     }
 
-    // La llama el PuntoReunion
     public void TerminarSimulacion()
     {
         if (Estado != EstadoSimulacion.Incendio) return;
@@ -104,7 +103,6 @@ public class GameManager : MonoBehaviour
         Terminar(MotivoFin.Evacuo);
     }
 
-    // La llama SaludJugador cuando la vida llega a 0
     public void PerderPorVida()
     {
         if (Estado != EstadoSimulacion.Incendio) return;
@@ -119,12 +117,10 @@ public class GameManager : MonoBehaviour
         TiempoEvacuacion = SegundosDesdeIncendio;
         Debug.Log($"Fin de la simulación: {motivo} a los {TiempoEvacuacion:F1} s");
 
-        // Apagar sirena, fuego, extintor, etc.
         if (silenciarAlTerminar)
             foreach (var a in FindObjectsByType<AudioSource>(FindObjectsSortMode.None))
                 if (a != sonidoVictoria && a != sonidoGameOver) a.Stop();
 
-        // Sonido según el resultado
         AudioSource sonido = motivo == MotivoFin.Evacuo ? sonidoVictoria : sonidoGameOver;
         if (sonido) sonido.Play();
     }

@@ -3,7 +3,6 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 
-// Calcula la calificación al terminar y muestra la pantalla de resultados
 public class Evaluacion : MonoBehaviour
 {
     int alarma, decisiones, extintor, evacuacion, tiempo, total;
@@ -47,7 +46,7 @@ public class Evaluacion : MonoBehaviour
         if (!usoExtintor) extintor = 25;   // evacuar sin usarlo también es válido
         else
         {
-            extintor = 5; // apretó la manija
+            extintor = 5;
             if (Acierto("PASS - Retiró el seguro")) extintor += 5;
             if (Acierto("PASS - Apuntó a la base del fuego")) extintor += 5;
             if (Acierto("PASS - Barrió de lado a lado")) extintor += 5;
@@ -67,7 +66,6 @@ public class Evaluacion : MonoBehaviour
 
         total = alarma + decisiones + extintor + evacuacion + tiempo;
 
-        // Recomendaciones según los errores
         var sb = new StringBuilder();
         if (!GM.AlarmaActivada) sb.AppendLine("• Activa la alarma en cuanto detectes el fuego.");
         else if (GM.TiempoAlarma > 20f) sb.AppendLine("• Activa la alarma lo antes posible; cada segundo cuenta.");

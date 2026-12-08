@@ -1,7 +1,6 @@
 using System.Collections;
 using UnityEngine;
 
-// Secuencia del cortocircuito: parpadeo, apagón y luces de emergencia
 public class Apagon : MonoBehaviour
 {
     [Header("Luces")]
@@ -27,7 +26,6 @@ public class Apagon : MonoBehaviour
 
     IEnumerator Secuencia()
     {
-        // 1. Parpadeo
         float t = 0f;
         while (t < duracionParpadeo)
         {
@@ -38,7 +36,6 @@ public class Apagon : MonoBehaviour
             yield return new WaitForSeconds(espera);
         }
 
-        // 2. Se va la luz
         foreach (var l in lucesOficina) l.enabled = false;
         if (materialLamparaApagada)
             foreach (var r in lamparas) r.sharedMaterial = materialLamparaApagada;
@@ -47,7 +44,6 @@ public class Apagon : MonoBehaviour
         if (sonidoApagon) sonidoApagon.Play();
         if (ambienteOficina) ambienteOficina.Stop();
 
-        // 3. Entran las luces de emergencia
         yield return new WaitForSeconds(0.8f);
         foreach (var l in lucesEmergencia) l.enabled = true;
     }

@@ -8,7 +8,6 @@ public class FocoSecundario
     [HideInInspector] public bool iniciado;
 }
 
-// Enciende nuevos focos de fuego con el tiempo, si el principal no se apagó
 public class Propagacion : MonoBehaviour
 {
     [SerializeField] FocoSecundario[] focos;
@@ -17,7 +16,7 @@ public class Propagacion : MonoBehaviour
     {
         var gm = GameManager.Instancia;
         if (gm.Estado != EstadoSimulacion.Incendio) return;
-        if (gm.Incendio.Apagado) return;   // se apagó a tiempo: ya no se propaga
+        if (gm.Incendio.Apagado) return;
 
         foreach (var f in focos)
         {

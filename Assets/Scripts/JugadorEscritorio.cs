@@ -43,7 +43,6 @@ public class JugadorEscritorio : MonoBehaviour
         if (mouse.leftButton.wasPressedThisFrame && Cursor.lockState != CursorLockMode.Locked)
             BloquearCursor(true);
 
-        // Mirar
         if (Cursor.lockState == CursorLockMode.Locked)
         {
             Vector2 d = mouse.delta.ReadValue() * sensibilidad;
@@ -52,7 +51,6 @@ public class JugadorEscritorio : MonoBehaviour
             camara.localEulerAngles = new Vector3(pitch, 0f, 0f);
         }
 
-        // Agacharse (mantener C)
         Agachado = kb.cKey.isPressed;
         float altura = Agachado ? alturaAgachado : alturaDePie;
         cc.height = altura;
@@ -61,7 +59,6 @@ public class JugadorEscritorio : MonoBehaviour
         pc.y = Mathf.Lerp(pc.y, Agachado ? ojosAgachado : ojosDePie, 10f * Time.deltaTime);
         camara.localPosition = pc;
 
-        // Caminar
         Vector2 m = Vector2.zero;
         if (kb.wKey.isPressed) m.y += 1;
         if (kb.sKey.isPressed) m.y -= 1;
