@@ -12,6 +12,11 @@ public class GameManager : MonoBehaviour
     [SerializeField] float tiempoLimite = 120f;
     [SerializeField] Incendio incendio;
     [SerializeField] Apagon apagon;
+    
+    [Header("Sonidos de final")]
+    [SerializeField] AudioSource sonidoVictoria;
+    [SerializeField] AudioSource sonidoGameOver;
+    [SerializeField] bool silenciarAlTerminar = true;
 
     public EstadoSimulacion Estado { get; private set; } = EstadoSimulacion.Inicio;
     public MotivoFin Motivo { get; private set; } = MotivoFin.Ninguno;
@@ -107,12 +112,21 @@ public class GameManager : MonoBehaviour
         Terminar(MotivoFin.SinVida);
     }
 
-    void Terminar(MotivoFin motivo)
+        void Terminar(MotivoFin motivo)
     {
         Estado = EstadoSimulacion.Fin;
         Motivo = motivo;
         TiempoEvacuacion = SegundosDesdeIncendio;
         Debug.Log($"Fin de la simulación: {motivo} a los {TiempoEvacuacion:F1} s");
+
+        // Apagar sirena, fuego, extintor, etc.
+        if (silenciarAlTerminar)
+            foreach (var a in FindObjectsByType<AudioSource>(FindObjectsSortMode.None))
+                if (a != sonidoVictoria && a != sonidoGameOver) a.Stop();
+
+        // Sonido según el resultado
+        AudioSource sonido = motivo == MotivoFin.Evacuo ? sonidoVictoria : sonidoGameOver;
+        if (sonido) sonido.Play();
     }
 
     public void RegistrarAcierto(string m)
