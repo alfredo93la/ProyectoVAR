@@ -3,7 +3,7 @@ using UnityEngine.InputSystem;
 
 public class PantallaInicio : MonoBehaviour
 {
-    [SerializeField] string creditos = "Realidad Virtual y Aumentada · ESCOM";
+    [SerializeField] string creditos = "Virtual and Augmented Reality · ESCOM";
 
     bool visible = true;
     GUIStyle titulo, subtitulo, encabezado, texto, boton, pie;
@@ -34,7 +34,7 @@ public class PantallaInicio : MonoBehaviour
     {
         titulo = new GUIStyle(GUI.skin.label)
         {
-            fontSize = 72, fontStyle = FontStyle.Bold, alignment = TextAnchor.MiddleCenter,
+            fontSize = 50, fontStyle = FontStyle.Bold, alignment = TextAnchor.MiddleCenter,
             normal = { textColor = new Color(1f, 0.45f, 0.1f) }
         };
         subtitulo = new GUIStyle(titulo) { fontSize = 24, fontStyle = FontStyle.Normal,
@@ -59,8 +59,8 @@ public class PantallaInicio : MonoBehaviour
         float w = 900, h = 720;
         GUILayout.BeginArea(new Rect((Screen.width - w) / 2, (Screen.height - h) / 2, w, h));
 
-        GUILayout.Label("SALIDA", titulo);
-        GUILayout.Label("Simulador de Incendios y Seguridad", subtitulo);
+        GUILayout.Label("Simulador de Incendios y Seguridad", titulo);
+        GUILayout.Label("con Realidad Virtual", subtitulo);
         GUILayout.Space(20);
 
         GUILayout.Label("SITUACIÓN", encabezado);

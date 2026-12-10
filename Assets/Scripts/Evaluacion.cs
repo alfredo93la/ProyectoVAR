@@ -35,15 +35,17 @@ public class Evaluacion : MonoBehaviour
         if (GM.LlamoEmergencias) alarma += 6;
 
         // 2. Decisiones seguras (25)
-        decisiones = 25;
+        decisiones = 20;
+        if (Acierto("Cerró la puerta del cuarto del incendio")) decisiones += 5;
         if (Error("Intentó apagar un fuego fuera de control en lugar de evacuar")) decisiones -= 15;
         if (Error("Se acercó demasiado al fuego")) decisiones -= 10;
         if (Error("Permaneció de pie dentro del humo")) decisiones -= 5;
+        if (GM.Motivo == MotivoFin.SinVida) decisiones = 0;
         decisiones = Mathf.Max(0, decisiones);
 
         // 3. Uso del extintor, si procede (25)
         bool usoExtintor = Acierto("PASS - Apretó la manija");
-        if (!usoExtintor) extintor = 25;   // evacuar sin usarlo también es válido
+        if (!usoExtintor) extintor = GM.LlegoAlPunto ? 25 : 0;
         else
         {
             extintor = 5;
@@ -76,7 +78,7 @@ public class Evaluacion : MonoBehaviour
         if (Error("Intentó apagar un fuego fuera de control en lugar de evacuar"))
             sb.AppendLine("• Si el fuego ya es grande, no lo combatas: evacúa de inmediato.");
         if (Error("Se acercó demasiado al fuego"))
-            sb.AppendLine("• Mantén entre 2 y 3 m de distancia al usar el extintor.");
+            sb.AppendLine("• No te acerques al fuego; si usas el extintor, mantén entre 2 y 3 m de distancia.");
         if (Error("Permaneció de pie dentro del humo"))
             sb.AppendLine("• Si hay humo, agáchate: el aire limpio está cerca del piso.");
         if (Error("Apuntó a las llamas y no a la base"))
@@ -92,6 +94,8 @@ public class Evaluacion : MonoBehaviour
         else if (GM.TiempoEvacuacion > 60f)
             sb.AppendLine("• Intenta llegar al punto de reunión en menos de un minuto.");
         recomendaciones = sb.Length > 0 ? sb.ToString() : "¡Excelente! Seguiste correctamente el protocolo.";
+        if (Acierto("Se agachó para evitar el humo"))
+            recomendaciones += "\n✔ Bien hecho: te agachaste para evitar el humo.";
     }
 
     void OnGUI()

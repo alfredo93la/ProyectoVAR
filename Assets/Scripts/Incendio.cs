@@ -67,14 +67,20 @@ public class Incendio : MonoBehaviour
         a.y = b.y = 0f;
         float radio = Mathf.Lerp(radioDanioMin, radioDanioMax, Intensidad);
         if (Vector3.Distance(a, b) < radio)
+        {
             jugador.RecibirDanio(danioPorSegundo, "¡Estás demasiado cerca del fuego!");
+            var gm = GameManager.Instancia;
+            if (gm.Estado == EstadoSimulacion.Incendio)
+                gm.RegistrarError("Se acercó demasiado al fuego");
+        }
     }
 
-    public void Iniciar()
+    public void Iniciar(float intensidadInicial = 0.05f)
     {
         if (Activo || Apagado) return;
         Activo = true;
-        Intensidad = 0.05f;
+        Intensidad = intensidadInicial;
+        AplicarIntensidad();
         if (chispas) chispas.Play();
         fuego.Play();
         humo.Play();
